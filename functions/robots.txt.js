@@ -5,7 +5,7 @@ const PRODUCTION_HOSTS = new Set(["rareandexclusive.com", "www.rareandexclusive.
 export function onRequest({ request }) {
   const host = new URL(request.url).hostname.toLowerCase();
   const body = PRODUCTION_HOSTS.has(host)
-    ? "User-agent: *\nAllow: /\nSitemap: https://rareandexclusive.com/sitemap.xml\n"
+    ? "User-agent: *\nAllow: /\nSitemap: https://www.rareandexclusive.com/sitemap.xml\n"
     : "User-agent: *\nDisallow: /\n";
   return new Response(body, { headers: { "content-type": "text/plain; charset=utf-8" } });
 }
