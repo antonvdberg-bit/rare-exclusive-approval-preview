@@ -1,62 +1,26 @@
-# Rare & Exclusive — Deployment Runbook
+# Rare & Exclusive — Deployment (Cloudflare Pages)
 
-## Environments
+Moved from Vercel to Cloudflare Pages on 19 Dec 2026 (Anton's decision: lower hosting cost).
 
-### Approval preview
-GitHub Pages remains the design/content approval environment. It stays noindex and the enquiry form remains inactive there.
+## Hosting
+- Cloudflare Pages project linked to this repo, branch `main`. No build step; the output directory is the repo root.
+- Server code lives in `functions/`:
+  - `functions/api/enquiry.js` — POST /api/enquiry: validates the form and forwards it to the CorpFlowAI intake.
+  - `functions/api/health.js` — GET /api/health: shows whether enquiry routing is configured.
+  - `functions/robots.txt.js` — lets search engines in only on rareandexclusive.com.
+- `_headers` adds security headers everywhere and `noindex` on every `*.pages.dev` address.
+- `_redirects` sends the old approval pages to the home page.
+- `api/` and `vercel.json` belong to the old Vercel project and are kept until that project is removed.
 
-### Protected production staging
-Use a Vercel Git-linked project for the complete production-capable build, including /api/enquiry and /api/health. Keep the staging deployment protected and unindexed while QA is underway.
+## Settings (Cloudflare Pages → Settings → Variables and Secrets, Production)
+- `RNE_ENQUIRY_WEBHOOK_URL` — the CorpFlowAI intake address (`https://core.corpflowai.com/api/intake/rare-exclusive`).
+- `RNE_ENQUIRY_WEBHOOK_TOKEN` — the shared intake secret (held in Infisical; entered by Anton, never committed).
 
-### Public production
-Public production is rareandexclusive.com. The same codebase automatically enables production enquiry behaviour only on rareandexclusive.com and www.rareandexclusive.com.
-
-## Confirmed production identity
-- Operating entity: BESPOKE HOMES LTD trading as Rare & Exclusive
-- Company No.: 239976
-- Jurisdiction: Mauritius
-- Principal contact: Jan du Plessis
-- Production domain: rareandexclusive.com
-- Hosting: managed by CorpFlowAI as part of implementation
-
-## Enquiry routing
-The server-side enquiry endpoint forwards validated enquiries to the approved CorpFlowAI workflow.
-
-Required secret:
-- RNE_ENQUIRY_WEBHOOK_URL
-
-Optional secret:
-- RNE_ENQUIRY_WEBHOOK_TOKEN
-
-Secrets must be injected through the centrally managed Infisical process and must never be committed to source control.
-
-## Staging release sequence
-1. Deploy Git main to a protected Vercel preview.
-2. Verify /api/health.
-3. Configure approved enquiry routing using Infisical-backed environment injection.
-4. Submit controlled test enquiries in staging.
-5. Confirm downstream lead creation/routing.
-6. Complete desktop/mobile/browser/performance QA.
-7. Confirm legal-page review.
-8. Capture rollback deployment/commit.
-9. Only then prepare DNS cutover.
-
-## Public release sequence
-1. Obtain final release approval.
-2. Attach rareandexclusive.com and www.rareandexclusive.com to the approved Vercel project.
-3. Apply required DNS records at Spaceship.
-4. Verify TLS.
-5. Confirm production host switches form into live mode.
-6. Verify live enquiry end-to-end.
-7. Remove review-only UI and noindex controls in the authorised release commit.
-8. Verify indexing metadata and social cards.
-9. Monitor first production enquiries and runtime errors.
+## How a release works
+1. A merged change on `main` deploys automatically to the Pages production address (`*.pages.dev`).
+2. Check `/api/health` shows `enquiryConfigured: true`, then send one test enquiry.
+3. The site goes public on rareandexclusive.com when Jan points his domain at the project (see `DOMAIN_CUTOVER.md`).
+   No code change is needed: the same build serves the domain.
 
 ## Analytics
-Launch with privacy-conscious operational analytics only. Advertising and remarketing trackers remain disabled. Introduce a stronger cookie-consent layer if advertising/remarketing tracking is added later.
-
-## Email
-The intended public address is jan@rareandexclusive.com. Do not publish it until the mailbox is active and tested.
-
-## Release control
-A preview or staging update is not permission to publish rareandexclusive.com. DNS cutover and search indexing are separate release decisions.
+None. No advertising or tracking cookies.

@@ -1,9 +1,11 @@
 const productionHosts = new Set(["rareandexclusive.com", "www.rareandexclusive.com"]);
-const isProductionHost = productionHosts.has(window.location.hostname.toLowerCase());
+const host = window.location.hostname.toLowerCase();
+const isProductionHost = productionHosts.has(host);
 
 window.RNE_CONFIG = Object.freeze({
-  reviewMode: !isProductionHost,
+  // The old GitHub Pages approval copy never sends enquiries. Production and the Cloudflare preview do.
+  reviewMode: host.endsWith("github.io"),
   enquiryEndpoint: "/api/enquiry",
-  release: isProductionHost ? "production-v1" : "approval-preview-v1",
+  release: isProductionHost ? "production-v1" : "preview-v1",
   analyticsEnabled: false
 });

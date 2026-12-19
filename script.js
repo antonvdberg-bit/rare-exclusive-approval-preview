@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
     if(config.reviewMode){
       if(status){
-        status.textContent='Design review only — this enquiry has not been sent. Production routing will be connected after approval.';
+        status.textContent='This copy of the site does not send enquiries. Please use rareandexclusive.com.';
         status.setAttribute('role','status');
       }
       return;
