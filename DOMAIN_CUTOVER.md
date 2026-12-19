@@ -1,45 +1,18 @@
-# Rare & Exclusive — Domain & Email Cutover
+# Rare & Exclusive — Connecting rareandexclusive.com
 
-## Confirmed domain
-rareandexclusive.com
+The domain is registered at Spaceship and stays in Jan's ownership (BESPOKE HOMES LTD). We never take ownership.
 
-Registrar: Spaceship
-Owner: Jan du Plessis / BESPOKE HOMES LTD
-Registration remains under the client's ownership.
+## Already done on our side
+- rareandexclusive.com and www.rareandexclusive.com are added to the Cloudflare Pages project as custom domains.
+  They wait in "pending" until the DNS records below exist.
 
-## Hosting target
-CorpFlowAI-managed Vercel deployment.
-
-## Domain rule
-Do not transfer domain ownership to CorpFlowAI. Only change DNS records required to connect the domain to the approved production deployment.
-
-## Planned domain sequence
-1. Create and QA the protected Vercel deployment.
-2. Add rareandexclusive.com and www.rareandexclusive.com to the Vercel project.
-3. Record the exact Vercel DNS values shown for the project.
-4. Sign in to Spaceship Domain Manager.
-5. Update only the required apex and www records.
-6. Preserve mail-related MX/TXT records when enabling website DNS.
-7. Verify rareandexclusive.com and www redirect/canonical behaviour.
-8. Verify TLS.
-9. Run live enquiry test.
-10. Keep registrar auto-renew enabled unless Jan directs otherwise.
+## What Jan (or his domain manager) does at Spaceship
+1. Sign in to Spaceship → Domain Manager → rareandexclusive.com → Advanced DNS.
+2. Add the records Cloudflare shows for the project:
+   - `CNAME` `www` → `<project>.pages.dev`
+   - for the bare domain, the record Cloudflare's custom-domain screen shows (CNAME flattening or the given target).
+3. Do not touch existing MX or TXT records (email).
+4. Within an hour Cloudflare issues the certificate and the site is live.
 
 ## Email
-Required public mailbox:
-jan@rareandexclusive.com
-
-The domain order confirmation identifies Spaceship and offers Spacemail. Mail service is separate from web hosting.
-
-Before publishing the email address:
-- create the mailbox (or forwarding arrangement);
-- verify inbound delivery;
-- verify outbound sending;
-- configure SPF;
-- configure DKIM;
-- configure DMARC at an appropriate initial policy;
-- confirm website DNS changes do not remove the MX/TXT records.
-
-## Safety
-Never send registrar, mailbox or DNS credentials by email or commit them to GitHub.
-Use the approved password/secret management method where credentials are required.
+jan@rareandexclusive.com is not active. The site does not show it; enquiries arrive through the form and are emailed to Jan.
