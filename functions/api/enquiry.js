@@ -72,14 +72,18 @@ export async function onRequestPost({ request, env }) {
       method: "POST",
       headers,
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000)
+      signal: AbortSignal.timeout(20000)
     });
     if (!upstream.ok) {
-      return json(502, { ok: false, error: "We could not send your request. Please try again." });
+      // Status only: never the token or the buyer's details.
+      console.log(`enquiry upstream status ${upstream.status}`);
+      return json(502, { ok: false, error: "We could not send your request. Please try again.", upstream_status: upstream.status });
     }
     return json(200, { ok: true });
-  } catch {
-    return json(502, { ok: false, error: "We could not send your request. Please try again." });
+  } catch (e) {
+    const kind = e && e.name === "TimeoutError" ? "timeout" : "fetch_failed";
+    console.log(`enquiry upstream ${kind}`);
+    return json(502, { ok: false, error: "We could not send your request. Please try again.", upstream_status: kind });
   }
 }
 
